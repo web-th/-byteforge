@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ByteForge — Computer Hardware Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/></noscript>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#08080e;--bg2:#0e0e1a;--bg3:#131320;--bg4:#1a1a2c;
+  --border:#ffffff10;--border2:#ffffff1e;
+  --cyan:#00d4ff;--purple:#7c3aed;--orange:#f97316;
+  --text:#eeeeff;--text2:#9090b0;--text3:#50506a;
+  --green:#22c55e;--red:#ef4444;--yellow:#eab308;
+  --font-h:'Orbitron','Segoe UI',Arial,sans-serif;--font-b:'Inter','Segoe UI',Arial,sans-serif;
+  --r:10px;--r2:16px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-b);font-size:14px;line-height:1.6;overflow-x:hidden;min-height:100vh}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--purple);border-radius:3px}
+button{cursor:pointer;font-family:var(--font-b)}input,select,textarea{font-family:var(--font-b)}
+.hidden{display:none!important}
+.page{display:none!important}
+.page.active{display:block!important;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.container{max-width:1280px;margin:0 auto;padding:0 20px}
+
+/* NAVBAR */
+#navbar{position:sticky;top:0;z-index:200;background:#08080eee;backdrop-filter:blur(16px);border-bottom:1px solid var(--border2)}
+.nav-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:12px;height:62px;padding:0 20px}
+.brand{font-family:var(--font-h);font-size:1.1rem;font-weight:900;cursor:pointer;letter-spacing:2px;background:linear-gradient(120deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;flex-shrink:0}
+.nav-search{flex:1;max-width:380px;display:flex;align-items:center;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;overflow:hidden}
+.nav-search input{flex:1;background:none;border:none;outline:none;color:var(--text);padding:8px 14px;font-size:.85rem}
+.nav-search input::placeholder{color:var(--text3)}
+.nav-search button{background:none;border:none;color:var(--text3);padding:8px 12px;font-size:.95rem}
+.nav-actions{display:flex;align-items:center;gap:6px;margin-left:auto}
+.nbtn{background:none;border:1px solid var(--border2);color:var(--text2);padding:6px 14px;border-radius:8px;font-size:.82rem;transition:all .2s;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.nbtn:hover{border-color:var(--cyan);color:var(--cyan)}
+.nbtn.abtn{background:var(--cyan);border-color:var(--cyan);color:#000;font-weight:700}
+.cart-wrap{position:relative}
+.cbadge{position:absolute;top:-7px;right:-7px;background:var(--orange);color:#fff;font-size:.65rem;font-weight:800;border-radius:50%;width:17px;height:17px;display:flex;align-items:center;justify-content:center}
+
+/* HERO */
+.hero{padding:80px 20px 90px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse 80% 50% at 50% -10%,#00d4ff12,transparent),radial-gradient(ellipse 50% 40% at 80% 110%,#7c3aed12,transparent)}
+.hero-tag{display:inline-block;background:#00d4ff14;border:1px solid #00d4ff35;color:var(--cyan);font-size:.72rem;letter-spacing:3px;font-weight:700;padding:5px 18px;border-radius:50px;margin-bottom:20px;font-family:var(--font-h)}
+.hero h1{font-family:var(--font-h);font-size:clamp(1.8rem,5vw,3.2rem);font-weight:900;line-height:1.1;margin-bottom:14px;background:linear-gradient(135deg,#fff 40%,var(--cyan) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--text2);font-size:1rem;max-width:480px;margin:0 auto 28px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-pri{background:linear-gradient(135deg,var(--cyan),var(--purple));border:none;color:#fff;padding:12px 26px;border-radius:10px;font-weight:700;font-size:.9rem;transition:all .3s;box-shadow:0 4px 20px #00d4ff25}
+.btn-pri:hover{transform:translateY(-2px);box-shadow:0 8px 28px #00d4ff45}
+.btn-out{background:none;border:1px solid var(--border2);color:var(--text);padding:12px 26px;border-radius:10px;font-weight:500;font-size:.9rem;transition:all .2s}
+.btn-out:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* TRUST BAR */
+.trust-bar{background:var(--bg3);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 20px}
+.trust-inner{max-width:1280px;margin:0 auto;display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:8px}
+.trust-text strong{display:block;font-size:.82rem;font-weight:600}
+.trust-text span{font-size:.72rem;color:var(--text3)}
+
+/* SECTION */
+.section{padding:52px 20px}
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.sec-title{font-family:var(--font-h);font-size:1.05rem;font-weight:800;letter-spacing:1px}
+.sec-title span{color:var(--cyan)}
+.see-all{background:none;border:1px solid #00d4ff30;color:var(--cyan);font-size:.8rem;font-weight:600;padding:6px 14px;border-radius:7px;transition:all .2s}
+.see-all:hover{background:#00d4ff14}
+.cats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.cat-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:24px 20px;cursor:pointer;transition:all .3s;display:flex;flex-direction:column;gap:10px}
+.cat-card:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 12px 32px #00000060}
+.cat-icon{font-size:2rem}
+.cat-name{font-family:var(--font-h);font-size:.8rem;font-weight:800;letter-spacing:1px}
+.cat-count{color:var(--text3);font-size:.78rem}
+.cat-arr{color:var(--cyan)}
+
+/* PRODUCTS LAYOUT */
+.prod-layout{display:flex;gap:22px;align-items:flex-start}
+.filters-panel{width:240px;flex-shrink:0;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:22px;position:sticky;top:72px}
+.fp-title{font-family:var(--font-h);font-size:.8rem;font-weight:800;letter-spacing:1px;margin-bottom:18px}
+.fg-group{margin-bottom:22px}
+.fg-lbl{font-size:.72rem;color:var(--text3);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.fopt{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:7px;cursor:pointer;transition:background .2s;color:var(--text2);font-size:.88rem}
+.fopt:hover{background:var(--bg4)}
+.fopt.on{background:#00d4ff14;color:var(--cyan)}
+.fbox{width:15px;height:15px;border:1px solid var(--border2);border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.7rem;transition:all .2s}
+.fopt.on .fbox{background:var(--cyan);border-color:var(--cyan);color:#000}
+.price-ins{display:flex;gap:8px}
+.price-in{flex:1;background:var(--bg2);border:1px solid var(--border2);border-radius:6px;padding:7px 10px;color:var(--text);font-size:.82rem;outline:none;width:100%}
+.price-in:focus{border-color:var(--cyan)}
+.f-reset{width:100%;background:none;border:1px solid var(--border2);color:var(--text3);padding:8px;border-radius:7px;font-size:.82rem;transition:all .2s;margin-top:6px}
+.f-reset:hover{border-color:var(--red);color:var(--red)}
+.prod-main{flex:1;min-width:0}
+.prod-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.res-count{color:var(--text2);font-size:.85rem}
+.sort-sel{background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:7px 12px;border-radius:8px;font-size:.82rem;outline:none}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+
+/* PRODUCT CARD */
+.pcard{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;transition:all .3s;cursor:pointer;display:flex;flex-direction:column}
+.pcard:hover{border-color:#00d4ff35;transform:translateY(-4px);box-shadow:0 16px 40px #00000070}
+.pcard-img{height:150px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:3.2rem;position:relative}
+.pbadge{position:absolute;top:10px;left:10px;padding:3px 9px;border-radius:50px;font-size:.68rem;font-weight:700;letter-spacing:.5px}
+.b-new{background:#22c55e1a;color:var(--green);border:1px solid #22c55e35}
+.b-hot{background:#f973161a;color:var(--orange);border:1px solid #f9731635}
+.b-oos{background:#ef44441a;color:var(--red);border:1px solid #ef444435}
+.pcard-body{padding:14px;flex:1;display:flex;flex-direction:column;gap:6px}
+.ptype{font-size:.7rem;color:var(--cyan);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.pname{font-weight:600;font-size:.9rem;color:var(--text);line-height:1.3}
+.pspec{font-size:.76rem;color:var(--text3)}
+.prating{display:flex;align-items:center;gap:5px}
+.pstars{color:var(--yellow);font-size:.8rem;letter-spacing:1px}
+.rcount{color:var(--text3);font-size:.75rem}
+.pstock{display:flex;align-items:center;gap:5px;font-size:.74rem;margin-top:2px}
+.sdot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.pfoot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;border-top:1px solid var(--border)}
+.pprice{font-family:var(--font-h);font-size:1rem;font-weight:800}
+.pprice::before{content:'₹'}
+.pprice-old{font-size:.75rem;color:var(--text3);font-family:var(--font-b);font-weight:400;text-decoration:line-through;margin-left:4px}
+.add-btn{background:linear-gradient(135deg,var(--cyan),#0099cc);border:none;color:#000;padding:7px 13px;border-radius:7px;font-size:.75rem;font-weight:800;transition:all .2s}
+.add-btn:hover{transform:scale(1.06)}
+.add-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+
+/* PRODUCT DETAIL */
+.breadcrumb{display:flex;align-items:center;gap:7px;color:var(--text3);font-size:.82rem;margin-bottom:26px;flex-wrap:wrap}
+.bc-link{cursor:pointer;transition:color .2s}
+.bc-link:hover{color:var(--cyan)}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.d-img-box{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);height:320px;display:flex;align-items:center;justify-content:center;font-size:7rem;margin-bottom:12px}
+.d-thumbs{display:flex;gap:8px}
+.d-thumb{background:var(--bg3);border:1px solid var(--border);border-radius:7px;width:58px;height:58px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;cursor:pointer}
+.d-thumb.act{border-color:var(--cyan)}
+.d-info{display:flex;flex-direction:column;gap:18px}
+.d-type{color:var(--cyan);font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.d-name{font-family:var(--font-h);font-size:1.4rem;font-weight:800;line-height:1.2}
+.d-price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.d-price{font-family:var(--font-h);font-size:1.9rem;font-weight:900}
+.d-price::before{content:'₹'}
+.d-old{font-size:.95rem;color:var(--text3);text-decoration:line-through}
+.d-save{font-size:.78rem;color:var(--green);background:#22c55e14;padding:3px 8px;border-radius:4px;font-weight:700}
+.d-desc{color:var(--text2);font-size:.88rem;line-height:1.7}
+.specs-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.spec-cell{background:var(--bg3);padding:11px 14px}
+.spec-lbl{font-size:.7rem;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.spec-val{font-size:.88rem;font-weight:500}
+.qty-ctrl{display:flex;align-items:center;border:1px solid var(--border2);border-radius:9px;overflow:hidden;width:fit-content}
+.qty-btn2{background:var(--bg4);border:none;color:var(--text);padding:9px 15px;font-size:1rem;transition:background .2s}
+.qty-btn2:hover{background:var(--bg2);color:var(--cyan)}
+.qty-val{padding:9px 18px;font-weight:700;font-size:.95rem;min-width:48px;text-align:center}
+.d-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn-addcart{flex:1;background:linear-gradient(135deg,var(--cyan),var(--purple));border:none;color:#fff;padding:13px 22px;border-radius:10px;font-weight:800;font-size:.95rem;transition:all .3s;min-width:150px}
+.btn-addcart:hover{transform:translateY(-2px);box-shadow:0 8px 28px #00d4ff35}
+.btn-wish{background:var(--bg3);border:1px solid var(--border2);color:var(--text2);padding:13px 16px;border-radius:10px;font-size:1.1rem}
+.reviews-sec{margin-top:36px;padding-top:36px;border-top:1px solid var(--border)}
+.rev-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.rev-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rev-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex-shrink:0;color:#fff}
+.rev-name{font-weight:600;font-size:.88rem}
+.rev-date{color:var(--text3);font-size:.74rem}
+
+/* CART */
+.cart-layout{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+.cart-items-wrap{display:flex;flex-direction:column;gap:14px}
+.citem{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.citem-img{width:74px;height:74px;background:var(--bg4);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:2.3rem;flex-shrink:0}
+.citem-info{flex:1;min-width:120px}
+.citem-type{font-size:.7rem;color:var(--cyan);font-weight:700;letter-spacing:1px}
+.citem-name{font-weight:600;font-size:.9rem;margin-bottom:3px}
+.citem-price{font-family:var(--font-h);font-weight:800;font-size:.9rem}
+.citem-price::before{content:'₹'}
+.citem-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rm-btn{background:none;border:1px solid #ef444430;color:var(--red);padding:5px 10px;border-radius:6px;font-size:.78rem;transition:all .2s}
+.rm-btn:hover{background:#ef44441a}
+.cart-summary{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:22px;position:sticky;top:72px}
+.cs-title{font-family:var(--font-h);font-size:.9rem;font-weight:800;letter-spacing:1px;margin-bottom:18px}
+.cs-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:.88rem}
+.cs-row:last-of-type{border-bottom:none}
+.cs-total{font-family:var(--font-h);font-size:1.15rem;font-weight:800;color:var(--cyan)}
+.cs-total::before{content:'₹'}
+.go-checkout{width:100%;background:linear-gradient(135deg,var(--cyan),var(--purple));border:none;color:#fff;padding:13px;border-radius:10px;font-weight:800;font-size:.95rem;margin-top:14px;transition:all .3s}
+.go-checkout:hover{transform:translateY(-2px)}
+.empty-cart-box{text-align:center;padding:70px 20px}
+.empty-icon{font-size:4.5rem;margin-bottom:16px;opacity:.3}
+
+/* CHECKOUT */
+.co-layout{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+.co-form{display:flex;flex-direction:column;gap:20px}
+.form-sec{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:22px}
+.form-sec-title{font-family:var(--font-h);font-size:.82rem;font-weight:800;color:var(--cyan);letter-spacing:1px;margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg2{display:flex;flex-direction:column;gap:5px}
+.fg2.full{grid-column:span 2}
+.flabel{font-size:.78rem;color:var(--text2);font-weight:500}
+.finput{background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:10px 13px;color:var(--text);font-size:.88rem;outline:none;transition:border-color .2s;width:100%}
+.finput:focus{border-color:var(--cyan)}
+.finput::placeholder{color:var(--text3)}
+.fselect{-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%2350506a' d='M5 6L0 0h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.pay-opts{display:flex;flex-direction:column;gap:8px}
+.pay-opt{background:var(--bg2);border:1px solid var(--border2);border-radius:9px;padding:13px 15px;display:flex;align-items:center;gap:11px;cursor:pointer;transition:all .2s}
+.pay-opt.sel{border-color:var(--cyan);background:#00d4ff08}
+.pay-radio{width:17px;height:17px;border:2px solid var(--border2);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.pay-opt.sel .pay-radio{border-color:var(--cyan)}
+.pay-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);display:none}
+.pay-opt.sel .pay-dot{display:block}
+.pay-name{font-weight:700;font-size:.88rem}
+.pay-desc{font-size:.74rem;color:var(--text3);margin-top:1px}
+.pay-ico{font-size:1.3rem;margin-left:auto}
+.place-btn{width:100%;background:linear-gradient(135deg,var(--green),#16a34a);border:none;color:#000;padding:15px;border-radius:11px;font-weight:900;font-size:.95rem;transition:all .3s;margin-top:6px}
+.place-btn:hover{transform:translateY(-2px)}
+.place-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* AUTH */
+.auth-center{min-height:calc(100vh - 62px);display:flex;align-items:center;justify-content:center;padding:36px 20px;background:radial-gradient(ellipse at 50% -10%,#00d4ff0e,transparent 60%)}
+.auth-box{width:100%;max-width:420px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r2);padding:36px}
+.auth-logo{text-align:center;margin-bottom:24px}
+.auth-logo h2{font-family:var(--font-h);font-size:1.3rem;font-weight:900;background:linear-gradient(120deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px}
+.auth-logo p{color:var(--text3);font-size:.82rem}
+.auth-tabs{display:flex;gap:4px;background:var(--bg2);padding:4px;border-radius:9px;margin-bottom:24px}
+.atab{flex:1;background:none;border:none;color:var(--text2);padding:8px;border-radius:7px;font-size:.88rem;font-weight:500;transition:all .2s}
+.atab.act{background:var(--bg4);color:var(--text)}
+.auth-form{display:flex;flex-direction:column;gap:14px}
+.auth-divider{display:flex;align-items:center;gap:10px;margin:2px 0}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.auth-divider span{color:var(--text3);font-size:.76rem}
+.auth-submit{background:linear-gradient(135deg,var(--cyan),var(--purple));border:none;color:#fff;padding:12px;border-radius:10px;font-weight:800;font-size:.9rem;transition:all .3s}
+.auth-submit:hover{transform:translateY(-2px)}
+.guest-btn{background:var(--bg4);border:1px solid var(--border2);color:var(--text2);padding:12px;border-radius:10px;font-size:.88rem;font-weight:500;transition:all .2s}
+.guest-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.admin-hint{margin-top:10px;text-align:center;font-size:.74rem;color:var(--cyan);background:#00d4ff0e;padding:7px;border-radius:6px;border:1px solid #00d4ff20}
+
+/* ORDER SUCCESS */
+.success-center{min-height:calc(100vh - 62px);display:flex;align-items:center;justify-content:center;padding:36px 20px;text-align:center}
+.success-box{max-width:460px;display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
+.succ-ico{font-size:5rem}
+.succ-title{font-family:var(--font-h);font-size:1.7rem;font-weight:900;color:var(--green)}
+.succ-msg{color:var(--text2);line-height:1.7;font-size:.92rem}
+.order-id-box{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:11px 22px;font-family:var(--font-h);font-size:.85rem;color:var(--cyan);letter-spacing:2px}
+.succ-detail{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:16px 18px;width:100%;text-align:left}
+.sdr{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:.86rem}
+.sdr:last-child{border-bottom:none}
+.sdr span:first-child{color:var(--text3)}
+.email-note{background:#22c55e0e;border:1px solid #22c55e28;border-radius:10px;padding:14px 16px;color:var(--green);font-size:.82rem;line-height:1.6;width:100%;text-align:left}
+.succ-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+/* ORDERS */
+.order-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:18px;margin-bottom:14px}
+.oc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.oc-id{font-family:var(--font-h);font-size:.8rem;color:var(--cyan);letter-spacing:1px}
+.oc-date{font-size:.76rem;color:var(--text3);margin-top:2px}
+.sbadge{padding:3px 10px;border-radius:50px;font-size:.72rem;font-weight:800;letter-spacing:.5px}
+.s-pending{background:#eab3081a;color:var(--yellow);border:1px solid #eab30835}
+.s-shipped{background:#00d4ff1a;color:var(--cyan);border:1px solid #00d4ff35}
+.s-delivered{background:#22c55e1a;color:var(--green);border:1px solid #22c55e35}
+.s-cancelled{background:#ef44441a;color:var(--red);border:1px solid #ef444435}
+
+/* ADMIN */
+.admin-wrap{display:flex;min-height:calc(100vh - 62px)}
+.a-sidebar{width:220px;flex-shrink:0;background:var(--bg3);border-right:1px solid var(--border);padding:20px 14px;display:flex;flex-direction:column;gap:3px;position:sticky;top:62px;height:calc(100vh - 62px);overflow-y:auto}
+.a-logo{font-family:var(--font-h);font-size:.78rem;color:var(--cyan);letter-spacing:2px;padding:6px 12px;margin-bottom:8px}
+.a-nav{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:8px;cursor:pointer;transition:all .2s;color:var(--text2);font-size:.88rem;border:none;background:none;width:100%;text-align:left}
+.a-nav:hover{background:var(--bg4);color:var(--text)}
+.a-nav.act{background:#00d4ff14;color:var(--cyan);border:1px solid #00d4ff20}
+.a-content{flex:1;padding:28px;overflow-y:auto;min-width:0}
+.a-hd{margin-bottom:24px}
+.a-title{font-family:var(--font-h);font-size:1.15rem;font-weight:800;margin-bottom:3px}
+.a-sub{color:var(--text3);font-size:.82rem}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:28px}
+.stat-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:18px}
+.stat-lbl{font-size:.72rem;color:var(--text3);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.stat-val{font-family:var(--font-h);font-size:1.5rem;font-weight:800}
+.stat-note{font-size:.76rem;color:var(--green);margin-top:3px}
+.a-table{width:100%;border-collapse:collapse}
+.a-table th{text-align:left;padding:10px 14px;border-bottom:2px solid var(--border);font-size:.72rem;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+.a-table td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:.85rem;vertical-align:middle}
+.a-table tr:hover td{background:#ffffff02}
+.a-btn{background:none;border:1px solid var(--border2);color:var(--text2);padding:4px 9px;border-radius:5px;font-size:.74rem;transition:all .2s;margin-right:4px}
+.a-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.a-btn.del:hover{border-color:var(--red);color:var(--red)}
+.a-status-sel{background:var(--bg2);border:1px solid var(--border2);color:var(--text);padding:4px 8px;border-radius:5px;font-size:.74rem;outline:none}
+.add-form{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:24px;max-width:660px}
+
+/* TOAST */
+#toast{position:fixed;bottom:22px;right:22px;z-index:9999;background:var(--bg4);border:1px solid var(--border2);border-radius:9px;padding:13px 18px;display:flex;align-items:center;gap:10px;font-size:.88rem;font-weight:500;max-width:300px;pointer-events:none;transition:opacity .3s}
+#toast.t-success{border-color:#22c55e35;background:#001f0a}
+#toast.t-error{border-color:#ef444435;background:#1a0005}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:44px 20px 22px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;max-width:1280px;margin:0 auto 36px}
+.foot-brand{font-family:var(--font-h);font-size:1rem;font-weight:900;background:linear-gradient(120deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px;margin-bottom:10px}
+.foot-desc{color:var(--text3);font-size:.82rem;line-height:1.7}
+.foot-col-title{font-size:.75rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);margin-bottom:12px}
+.foot-link{display:block;color:var(--text3);font-size:.82rem;margin-bottom:7px;transition:color .2s;cursor:pointer}
+.foot-link:hover{color:var(--cyan)}
+.foot-bottom{max-width:1280px;margin:0 auto;padding-top:20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.foot-copy{color:var(--text3);font-size:.78rem}
+.f-badge{background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:3px 9px;font-size:.7rem;color:var(--text3)}
+.denied{text-align:center;padding:80px 20px}
+.denied .ico{font-size:3.5rem;opacity:.5;margin-bottom:14px}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .prod-layout{flex-direction:column}
+  .filters-panel{width:100%;position:static}
+  .detail-grid{grid-template-columns:1fr}
+  .cart-layout,.co-layout{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .admin-wrap{flex-direction:column}
+  .a-sidebar{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap;padding:12px;gap:4px}
+}
+@media(max-width:600px){
+  .hero{padding:56px 20px 65px}
+  .form-grid{grid-template-columns:1fr!important}
+  .fg2.full{grid-column:span 1!important}
+  .nav-search{display:none}
+  .foot-grid{grid-template-columns:1fr}
+  .d-actions{flex-direction:column}
+  .specs-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <span class="brand" onclick="goHome()">⚡ BYTEFORGE</span>
+    <div class="nav-search">
+      <input id="searchInput" placeholder="Search RAM, SSD..." onkeydown="if(event.key==='Enter'){goto('products');renderProducts()}"/>
+      <button onclick="goto('products');renderProducts()">🔍</button>
+    </div>
+    <div class="nav-actions">
+      <button class="nbtn" onclick="goto('products');renderProducts()">🛍️ Shop</button>
+      <button class="nbtn abtn hidden" id="adminBtn" onclick="goto('admin');renderAdmin()">🛡️ Admin</button>
+      <button class="nbtn hidden" id="ordersBtn" onclick="goto('orders');renderOrders()">📦 Orders</button>
+      <button class="nbtn hidden" id="logoutBtn" onclick="doLogout()">👤 Logout</button>
+      <button class="nbtn" id="loginBtn" onclick="goto('auth')">👤 Login</button>
+      <button class="nbtn cart-wrap" onclick="goto('cart');renderCart()">
+        🛒 Cart
+        <span class="cbadge hidden" id="cartBadge">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="page-home" class="page"></div>
+<div id="page-products" class="page">
+  <div style="padding:40px 20px">
+    <div style="max-width:1280px;margin:0 auto 24px">
+      <h1 style="font-family:var(--font-h);font-size:1.15rem;font-weight:800">All Products <span id="prodCount" style="font-family:var(--font-b);font-size:.88rem;font-weight:400;color:var(--text3)"></span></h1>
+    </div>
+    <div class="prod-layout" style="max-width:1280px;margin:0 auto">
+      <aside class="filters-panel">
+        <div class="fp-title">🔧 FILTERS</div>
+        <div class="fg-group"><div class="fg-lbl">Type</div><div id="typeFilters"></div></div>
+        <div class="fg-group"><div class="fg-lbl">Capacity</div><div id="capFilters"></div></div>
+        <div class="fg-group">
+          <div class="fg-lbl">Price Range (₹)</div>
+          <div class="price-ins">
+            <input class="price-in" id="minPrice" placeholder="Min" type="number" oninput="renderProducts()"/>
+            <input class="price-in" id="maxPrice" placeholder="Max" type="number" oninput="renderProducts()"/>
+          </div>
+        </div>
+        <button class="f-reset" onclick="resetFilters()">↺ Reset Filters</button>
+      </aside>
+      <div class="prod-main">
+        <div class="prod-topbar">
+          <span class="res-count" id="resCount"></span>
+          <select class="sort-sel" id="sortSel" onchange="renderProducts()">
+            <option value="default">Sort: Default</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+        <div class="prod-grid" id="productsGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="page-product" class="page"></div>
+<div id="page-cart" class="page"></div>
+<div id="page-checkout" class="page"></div>
+<div id="page-success" class="page"></div>
+<div id="page-orders" class="page"></div>
+<div id="page-auth" class="page"></div>
+<div id="page-admin" class="page"></div>
+
+<div id="toast" class="hidden"></div>
+
+<footer id="mainFooter">
+  <div class="foot-grid">
+    <div>
+      <div class="foot-brand">⚡ BYTEFORGE</div>
+      <p class="foot-desc">Your trusted destination for premium RAM &amp; SSD. Genuine products, fast pan-India delivery, best prices guaranteed.</p>
+    </div>
+    <div>
+      <div class="foot-col-title">Products</div>
+      <span class="foot-link" onclick="filterAndGo('DDR4')">DDR4 RAM</span>
+      <span class="foot-link" onclick="filterAndGo('DDR5')">DDR5 RAM</span>
+      <span class="foot-link" onclick="filterAndGo('NVMe')">NVMe SSD</span>
+      <span class="foot-link" onclick="filterAndGo('SATA')">SATA SSD</span>
+    </div>
+    <div>
+      <div class="foot-col-title">Support</div>
+      <span class="foot-link">Track Order</span>
+      <span class="foot-link">Returns &amp; Refunds</span>
+      <span class="foot-link">Warranty Claims</span>
+      <span class="foot-link">Contact Us</span>
+    </div>
+    <div>
+      <div class="foot-col-title">Contact</div>
+      <span class="foot-link">📧 support@byteforge.in</span>
+      <span class="foot-link">📞 +91 98765 43210</span>
+      <span class="foot-link">📍 Kerala, India</span>
+      <span class="foot-link">🕐 Mon–Sat 10AM–7PM</span>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-copy">© 2025 ByteForge Hardware. All rights reserved.</div>
+    <div style="display:flex;gap:7px">
+      <span class="f-badge">🔒 SSL Secure</span>
+      <span class="f-badge">✅ GST Verified</span>
+      <span class="f-badge">🚚 Pan India</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════
+const ADMIN_EMAIL='rishadali29997@gmail.com';
+let currentUser=null,cart=[],orders=[],activeTypes=[],activeCaps=[],detailProduct=null,detailQty=1,payMethod='cod',adminTab='dashboard',authMode='login';
+
+const STATES=['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'];
+
+let products=[
+  {id:1,name:'Kingston Fury Beast DDR4',type:'DDR4',cat:'RAM',cap:'8GB',price:1799,old:2199,spec:{Speed:'3200MHz',Voltage:'1.35V',Latency:'CL16',Form:'DIMM'},e:'🔵',badge:'new',stock:25,rating:4.4,reviews:38,desc:'High-performance DDR4 memory for gaming and everyday productivity.'},
+  {id:2,name:'Corsair Vengeance DDR4',type:'DDR4',cat:'RAM',cap:'16GB',price:3299,old:3999,spec:{Speed:'3600MHz',Voltage:'1.35V',Latency:'CL18',Form:'DIMM'},e:'🔵',badge:'hot',stock:18,rating:4.6,reviews:72,desc:'Dual-channel DDR4 kit optimized for AMD and Intel platforms.'},
+  {id:3,name:'G.Skill Ripjaws V DDR4',type:'DDR4',cat:'RAM',cap:'32GB',price:5999,old:7499,spec:{Speed:'3200MHz',Voltage:'1.35V',Latency:'CL16',Form:'DIMM'},e:'🔵',badge:'',stock:10,rating:4.7,reviews:94,desc:'High-capacity DDR4 for content creators and power users.'},
+  {id:4,name:'Kingston Fury Beast DDR5',type:'DDR5',cat:'RAM',cap:'8GB',price:3499,old:4299,spec:{Speed:'4800MHz',Voltage:'1.1V',Latency:'CL38',Form:'DIMM'},e:'🟣',badge:'new',stock:20,rating:4.3,reviews:28,desc:'Next-gen DDR5 memory for Intel 12th gen and AMD Ryzen 7000 series.'},
+  {id:5,name:'Corsair Dominator DDR5',type:'DDR5',cat:'RAM',cap:'16GB',price:6499,old:7999,spec:{Speed:'5600MHz',Voltage:'1.25V',Latency:'CL36',Form:'DIMM'},e:'🟣',badge:'hot',stock:14,rating:4.8,reviews:55,desc:'Premium DDR5 with DHX cooling and iCUE RGB for enthusiasts.'},
+  {id:6,name:'G.Skill Trident Z5 DDR5',type:'DDR5',cat:'RAM',cap:'32GB',price:11999,old:14999,spec:{Speed:'6000MHz',Voltage:'1.35V',Latency:'CL32',Form:'DIMM'},e:'🟣',badge:'',stock:8,rating:4.9,reviews:41,desc:'Ultra-fast DDR5 kit for extreme overclocking builds.'},
+  {id:7,name:'Samsung 980 Pro NVMe',type:'NVMe',cat:'SSD',cap:'250GB',price:2999,old:3799,spec:{'Read Speed':'6400 MB/s','Write Speed':'2700 MB/s',Interface:'PCIe 4.0',Form:'M.2 2280'},e:'💚',badge:'',stock:30,rating:4.6,reviews:120,desc:'PCIe 4.0 NVMe SSD with V-NAND tech. Perfect OS and gaming drive.'},
+  {id:8,name:'WD Black SN850X NVMe',type:'NVMe',cat:'SSD',cap:'500GB',price:5499,old:6999,spec:{'Read Speed':'7300 MB/s','Write Speed':'6300 MB/s',Interface:'PCIe 4.0',Form:'M.2 2280'},e:'💚',badge:'hot',stock:22,rating:4.8,reviews:88,desc:'Top-tier NVMe SSD for PS5 and PC gaming. Lightning fast loads.'},
+  {id:9,name:'Kingston KC3000 NVMe',type:'NVMe',cat:'SSD',cap:'1TB',price:8999,old:11999,spec:{'Read Speed':'7000 MB/s','Write Speed':'6000 MB/s',Interface:'PCIe 4.0',Form:'M.2 2280'},e:'💚',badge:'new',stock:15,rating:4.7,reviews:63,desc:'High-capacity PCIe 4.0 NVMe for demanding workloads.'},
+  {id:10,name:'Samsung 870 EVO SATA',type:'SATA',cat:'SSD',cap:'250GB',price:2299,old:2999,spec:{'Read Speed':'560 MB/s','Write Speed':'530 MB/s',Interface:'SATA III',Form:'2.5"'},e:'🟡',badge:'',stock:40,rating:4.5,reviews:215,desc:'Reliable SATA SSD — great upgrade for older laptops and desktops.'},
+  {id:11,name:'Crucial MX500 SATA',type:'SATA',cat:'SSD',cap:'500GB',price:3799,old:4999,spec:{'Read Speed':'560 MB/s','Write Speed':'510 MB/s',Interface:'SATA III',Form:'2.5"'},e:'🟡',badge:'',stock:28,rating:4.5,reviews:178,desc:'Great-value SATA SSD with AES 256-bit hardware encryption.'},
+  {id:12,name:'WD Blue SATA SSD',type:'SATA',cat:'SSD',cap:'1TB',price:6499,old:8499,spec:{'Read Speed':'560 MB/s','Write Speed':'530 MB/s',Interface:'SATA III',Form:'2.5"'},e:'🟡',badge:'hot',stock:19,rating:4.6,reviews:142,desc:'1TB SATA SSD — perfect for large storage and system drive upgrades.'},
+];
+
+const SAMPLE_REVIEWS=[
+  {name:'Arjun Mehta',date:'15 Jan 2025',rating:5,text:'Excellent product! Fast delivery and genuine item. Performance is top notch for the price.'},
+  {name:'Priya Sharma',date:'8 Feb 2025',rating:4,text:'Good quality, great value for money. Works perfectly with my new build. Highly recommend!'},
+  {name:'Rohit Kumar',date:'22 Feb 2025',rating:5,text:'Amazing speed improvement after the upgrade. ByteForge shipped within 24hrs. Will buy again!'},
+];
+
+// ════════════════════════════════════════════
+// HELPERS
+// ════════════════════════════════════════════
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const stars=r=>'★'.repeat(Math.floor(r))+'☆'.repeat(5-Math.floor(r));
+const cartSub=()=>cart.reduce((s,i)=>s+i.price*i.qty,0);
+const cartCount=()=>cart.reduce((s,i)=>s+i.qty,0);
+
+function showToast(msg,type='success'){
+  const t=document.getElementById('toast');
+  t.className='t-'+type;
+  t.innerHTML=(type==='success'?'✅ ':'🗑️ ')+esc(msg);
+  clearTimeout(t._t);
+  t._t=setTimeout(()=>{t.className='hidden';},3500);
+}
+
+function goto(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+page);
+  if(el){el.classList.add('active');window.scrollTo(0,0);}
+  document.getElementById('mainFooter').style.display=page==='admin'?'none':'';
+}
+
+function updateNav(){
+  const li=!!currentUser,ia=currentUser&&currentUser.email===ADMIN_EMAIL;
+  document.getElementById('loginBtn').classList.toggle('hidden',li);
+  document.getElementById('logoutBtn').classList.toggle('hidden',!li);
+  document.getElementById('ordersBtn').classList.toggle('hidden',!li);
+  document.getElementById('adminBtn').classList.toggle('hidden',!ia);
+}
+
+function updateBadge(){
+  const n=cartCount(),b=document.getElementById('cartBadge');
+  b.textContent=n;b.classList.toggle('hidden',n===0);
+}
+
+function goHome(){goto('home');renderHome();}
+function filterAndGo(t){activeTypes=[t];goto('products');renderProducts();}
+function doLogout(){currentUser=null;updateNav();goHome();showToast('Logged out');}
+
+// ════════════════════════════════════════════
+// HOME
+// ════════════════════════════════════════════
+function renderHome(){
+  document.getElementById('page-home').innerHTML=`
+  <div class="hero">
+    <div class="hero-tag">⚡ PERFORMANCE HARDWARE STORE</div>
+    <h1>Upgrade Your System.<br>Unleash True Speed.</h1>
+    <p>Premium RAM &amp; SSD solutions for gamers, creators, and professionals. 100% genuine products at the best prices.</p>
+    <div class="hero-btns">
+      <button class="btn-pri" onclick="goto('products');renderProducts()">Shop Now →</button>
+      <button class="btn-out" onclick="filterAndGo('NVMe')">Browse NVMe SSDs</button>
+    </div>
+  </div>
+  <div class="trust-bar">
+    <div class="trust-inner">
+      ${[['🚀','Fast Delivery','Pan India'],['✅','100% Genuine','Authentic Products'],['🔒','Secure Payment','UPI / Card / COD'],['📦','Easy Returns','7-Day Policy']].map(([i,t,s])=>`<div class="trust-item"><span style="font-size:1.3rem">${i}</span><div class="trust-text"><strong>${t}</strong><span>${s}</span></div></div>`).join('')}
+    </div>
+  </div>
+  <div class="section container">
+    <div class="sec-hd"><h2 class="sec-title">Shop by <span>Category</span></h2></div>
+    <div class="cats-grid">
+      ${[['DDR4','🔵','DDR4 RAM'],['DDR5','🟣','DDR5 RAM'],['NVMe','💚','NVMe SSD'],['SATA','🟡','SATA SSD']].map(([t,e,n])=>`
+      <div class="cat-card" onclick="filterAndGo('${t}')">
+        <div class="cat-icon">${e}</div>
+        <div class="cat-name">${n}</div>
+        <div class="cat-count">${products.filter(p=>p.type===t).length} Products</div>
+        <div class="cat-arr">→</div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div class="section" style="padding-top:0">
+    <div class="sec-hd container"><h2 class="sec-title">Featured <span>Products</span></h2><button class="see-all" onclick="goto('products');renderProducts()">View All</button></div>
+    <div class="prod-grid container">${products.slice(0,8).map(p=>pcardHTML(p)).join('')}</div>
+  </div>
+  <div class="section" style="padding-top:0">
+    <div class="container">
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:34px 36px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px">
+        <div>
+          <div style="font-family:var(--font-h);font-size:1.1rem;font-weight:900;margin-bottom:7px">Need Help Choosing? 🤔</div>
+          <div style="color:var(--text2);max-width:380px;font-size:.88rem">Our tech experts help you pick the perfect RAM or SSD for your system. Chat or call anytime.</div>
+        </div>
+        <button class="btn-pri">Talk to an Expert</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ════════════════════════════════════════════
+// PRODUCT CARD
+// ════════════════════════════════════════════
+function pcardHTML(p){
+  const ok=p.stock>0;
+  return `<div class="pcard" onclick="openProduct(${p.id})">
+    <div class="pcard-img">
+      ${p.badge?`<span class="pbadge b-${p.badge}">${p.badge.toUpperCase()}</span>`:''}
+      ${!ok?'<span class="pbadge b-oos">OUT OF STOCK</span>':''}
+      ${p.e}
+    </div>
+    <div class="pcard-body">
+      <div class="ptype">${p.type} · ${p.cat}</div>
+      <div class="pname">${esc(p.name)}</div>
+      <div class="pspec">${p.cap} · ${Object.values(p.spec)[0]}</div>
+      <div class="prating"><span class="pstars">${stars(p.rating)}</span><span class="rcount">(${p.reviews})</span></div>
+      <div class="pstock"><span class="sdot" style="background:${ok?'var(--green)':'var(--red)'}"></span><span style="color:${ok?'var(--green)':'var(--red)'}">${ok?`In Stock (${p.stock})`:'Out of Stock'}</span></div>
+      <div class="pfoot">
+        <div><span class="pprice">${p.price.toLocaleString('en-IN')}</span>${p.old?`<span class="pprice-old">₹${p.old.toLocaleString('en-IN')}</span>`:''}</div>
+        <button class="add-btn" ${!ok?'disabled':''} onclick="event.stopPropagation();addToCart(${p.id})">+ Cart</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ════════════════════════════════════════════
+// PRODUCTS PAGE
+// ════════════════════════════════════════════
+function initFilters(){
+  ['DDR4','DDR5','NVMe','SATA'].forEach(t=>{});
+  document.getElementById('typeFilters').innerHTML=['DDR4','DDR5','NVMe','SATA'].map(t=>`
+    <div class="fopt ${activeTypes.includes(t)?'on':''}" onclick="toggleF('type','${t}')"><span class="fbox">${activeTypes.includes(t)?'✓':''}</span>${t}</div>`).join('');
+  document.getElementById('capFilters').innerHTML=['8GB','16GB','32GB','250GB','500GB','1TB'].map(c=>`
+    <div class="fopt ${activeCaps.includes(c)?'on':''}" onclick="toggleF('cap','${c}')"><span class="fbox">${activeCaps.includes(c)?'✓':''}</span>${c}</div>`).join('');
+}
+function toggleF(kind,val){
+  if(kind==='type'){activeTypes=activeTypes.includes(val)?activeTypes.filter(x=>x!==val):[...activeTypes,val];}
+  else{activeCaps=activeCaps.includes(val)?activeCaps.filter(x=>x!==val):[...activeCaps,val];}
+  initFilters();renderProducts();
+}
+function resetFilters(){
+  activeTypes=[];activeCaps=[];
+  document.getElementById('minPrice').value='';
+  document.getElementById('maxPrice').value='';
+  document.getElementById('sortSel').value='default';
+  initFilters();renderProducts();
+}
+function renderProducts(){
+  initFilters();
+  const q=(document.getElementById('searchInput').value||'').toLowerCase();
+  const mn=parseFloat(document.getElementById('minPrice').value)||0;
+  const mx=parseFloat(document.getElementById('maxPrice').value)||Infinity;
+  const srt=document.getElementById('sortSel').value;
+  let list=[...products];
+  if(q)list=list.filter(p=>p.name.toLowerCase().includes(q)||p.type.toLowerCase().includes(q));
+  if(activeTypes.length)list=list.filter(p=>activeTypes.includes(p.type));
+  if(activeCaps.length)list=list.filter(p=>activeCaps.includes(p.cap));
+  list=list.filter(p=>p.price>=mn&&p.price<=mx);
+  if(srt==='price-asc')list.sort((a,b)=>a.price-b.price);
+  else if(srt==='price-desc')list.sort((a,b)=>b.price-a.price);
+  else if(srt==='rating')list.sort((a,b)=>b.rating-a.rating);
+  document.getElementById('prodCount').textContent=`(${list.length} results)`;
+  document.getElementById('resCount').textContent=`${list.length} products found`;
+  document.getElementById('productsGrid').innerHTML=list.length?list.map(p=>pcardHTML(p)).join('')
+    :`<div style="text-align:center;padding:56px 20px;color:var(--text3);grid-column:1/-1"><div style="font-size:2.5rem;margin-bottom:12px">🔍</div><div style="font-family:var(--font-h)">No products found</div><div style="font-size:.82rem;margin-top:6px">Try adjusting your filters</div></div>`;
+}
+
+// ════════════════════════════════════════════
+// PRODUCT DETAIL
+// ════════════════════════════════════════════
+function openProduct(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  detailProduct=p;detailQty=1;
+  const save=p.old?Math.round((1-p.price/p.old)*100):0;
+  document.getElementById('page-product').innerHTML=`
+  <div style="padding:36px 20px;max-width:1280px;margin:0 auto">
+    <div class="breadcrumb">
+      <span class="bc-link" onclick="goHome()">Home</span><span style="color:var(--border2)">/</span>
+      <span class="bc-link" onclick="goto('products');renderProducts()">Products</span><span style="color:var(--border2)">/</span>
+      <span style="color:var(--text2)">${esc(p.name)}</span>
+    </div>
+    <div class="detail-grid">
+      <div>
+        <div class="d-img-box">${p.e}</div>
+        <div class="d-thumbs">${[p.e,'📦','🔧','⚡'].map((e,i)=>`<div class="d-thumb ${i===0?'act':''}">${e}</div>`).join('')}</div>
+      </div>
+      <div class="d-info">
+        <div class="d-type">${p.type} · ${p.cat}</div>
+        <h1 class="d-name">${esc(p.name)}</h1>
+        <div class="d-rating" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span style="color:var(--yellow);font-size:1rem;letter-spacing:2px">${stars(p.rating)}</span>
+          <span style="font-weight:700">${p.rating}</span>
+          <span style="color:var(--text3);font-size:.82rem">(${p.reviews} reviews)</span>
+          <span class="pstock"><span class="sdot" style="background:${p.stock>0?'var(--green)':'var(--red)'}"></span><span style="color:${p.stock>0?'var(--green)':'var(--red)'}"> ${p.stock>0?`In Stock (${p.stock})`:'Out of Stock'}</span></span>
+        </div>
+        <div class="d-price-row">
+          <span class="d-price">${p.price.toLocaleString('en-IN')}</span>
+          ${p.old?`<span class="d-old">₹${p.old.toLocaleString('en-IN')}</span>`:''}
+          ${save>0?`<span class="d-save">Save ${save}%</span>`:''}
+        </div>
+        <p class="d-desc">${esc(p.desc)}</p>
+        <div>
+          <div style="font-size:.72rem;color:var(--text3);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Specifications</div>
+          <div class="specs-grid">
+            ${Object.entries(p.spec).map(([k,v])=>`<div class="spec-cell"><div class="spec-lbl">${esc(k)}</div><div class="spec-val">${esc(v)}</div></div>`).join('')}
+            <div class="spec-cell"><div class="spec-lbl">Capacity</div><div class="spec-val">${p.cap}</div></div>
+            <div class="spec-cell"><div class="spec-lbl">Category</div><div class="spec-val">${p.cat}</div></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:.72rem;color:var(--text3);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Quantity</div>
+          <div class="qty-ctrl">
+            <button class="qty-btn2" onclick="dQty(-1)">−</button>
+            <span class="qty-val" id="dQtyVal">1</span>
+            <button class="qty-btn2" onclick="dQty(1)">+</button>
+          </div>
+        </div>
+        <div class="d-actions">
+          <button class="btn-addcart" ${p.stock===0?'disabled':''} onclick="addFromDetail()">🛒 Add to Cart · <span id="dTotal">${inr(p.price)}</span></button>
+          <button class="btn-wish">♡</button>
+        </div>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;padding-top:6px">
+          ${[['🚚','Free Delivery','Orders above ₹999'],['🔄','Easy Returns','7-day policy'],['🛡️','Warranty','Manufacturer warranty']].map(([i,t,s])=>`
+          <div style="display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--text3)"><span>${i}</span><div><div style="color:var(--text2);font-weight:600">${t}</div><div>${s}</div></div></div>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="reviews-sec">
+      <div class="reviews-title" style="font-family:var(--font-h);font-size:.95rem;font-weight:800;margin-bottom:18px">Customer Reviews</div>
+      ${SAMPLE_REVIEWS.map(r=>`<div class="rev-card"><div class="rev-head"><div class="rev-av">${r.name[0]}</div><div><div class="rev-name">${esc(r.name)}</div><div class="rev-date">${r.date}</div></div></div><div style="color:var(--yellow);font-size:.8rem;letter-spacing:1px;margin-bottom:5px">${stars(r.rating)}</div><div style="color:var(--text2);font-size:.86rem;line-height:1.6">${esc(r.text)}</div></div>`).join('')}
+    </div>
+  </div>`;
+  goto('product');
+}
+function dQty(d){
+  const p=detailProduct;detailQty=Math.max(1,Math.min(p.stock,detailQty+d));
+  document.getElementById('dQtyVal').textContent=detailQty;
+  document.getElementById('dTotal').textContent=inr(p.price*detailQty);
+}
+function addFromDetail(){addToCart(detailProduct.id,detailQty);}
+
+// ════════════════════════════════════════════
+// CART
+// ════════════════════════════════════════════
+function addToCart(id,qty=1){
+  const p=products.find(x=>x.id===id);if(!p||p.stock===0)return;
+  const ex=cart.find(i=>i.id===id);
+  if(ex)ex.qty+=qty; else cart.push({...p,qty});
+  updateBadge();showToast(p.name+' added to cart! 🛒');
+}
+function removeFromCart(id){
+  cart=cart.filter(i=>i.id!==id);updateBadge();renderCart();showToast('Item removed','error');
+}
+function updateQty(id,qty){
+  if(qty<1){removeFromCart(id);return;}
+  const i=cart.find(x=>x.id===id);if(i)i.qty=qty;renderCart();
+}
+function renderCart(){
+  const el=document.getElementById('page-cart');
+  if(!cart.length){
+    el.innerHTML=`<div style="padding:36px 20px;max-width:1080px;margin:0 auto"><h1 style="font-family:var(--font-h);font-size:1.2rem;font-weight:800;margin-bottom:24px">Shopping Cart</h1><div class="empty-cart-box"><div class="empty-icon">🛒</div><h3 style="font-family:var(--font-h);font-size:1rem;color:var(--text2);margin-bottom:8px">Your cart is empty</h3><p style="color:var(--text3);margin-bottom:22px;font-size:.88rem">Add some products to get started!</p><button class="btn-pri" onclick="goto('products');renderProducts()">Start Shopping</button></div></div>`;
+    return;
+  }
+  const sub=cartSub(),ship=sub>999?0:99,gst=Math.round(sub*0.18),grand=sub+ship+gst;
+  el.innerHTML=`<div style="padding:36px 20px;max-width:1080px;margin:0 auto">
+    <h1 style="font-family:var(--font-h);font-size:1.2rem;font-weight:800;margin-bottom:24px">Shopping Cart</h1>
+    <div class="cart-layout">
+      <div class="cart-items-wrap">
+        ${cart.map(i=>`<div class="citem">
+          <div class="citem-img">${i.e}</div>
+          <div class="citem-info"><div class="citem-type">${i.type} · ${i.cat}</div><div class="citem-name">${esc(i.name)}</div><div class="citem-price">${i.price.toLocaleString('en-IN')}</div></div>
+          <div class="citem-actions">
+            <div class="qty-ctrl"><button class="qty-btn2" onclick="updateQty(${i.id},${i.qty-1})">−</button><span class="qty-val" style="padding:8px 14px">${i.qty}</span><button class="qty-btn2" onclick="updateQty(${i.id},${i.qty+1})">+</button></div>
+            <span style="font-family:var(--font-h);font-size:.85rem;font-weight:700">= ₹${(i.price*i.qty).toLocaleString('en-IN')}</span>
+            <button class="rm-btn" onclick="removeFromCart(${i.id})">Remove</button>
+          </div>
+        </div>`).join('')}
+      </div>
+      <div class="cart-summary">
+        <div class="cs-title">ORDER SUMMARY</div>
+        <div class="cs-row"><span style="color:var(--text2)">Subtotal</span><span>₹${sub.toLocaleString('en-IN')}</span></div>
+        <div class="cs-row"><span style="color:var(--text2)">Shipping</span><span style="color:${ship===0?'var(--green)':''}">${ship===0?'FREE':'₹'+ship}</span></div>
+        <div class="cs-row"><span style="color:var(--text2)">GST (18%)</span><span>₹${gst.toLocaleString('en-IN')}</span></div>
+        <div class="cs-row"><span style="font-weight:700;font-size:.95rem">Total</span><span class="cs-total">${grand.toLocaleString('en-IN')}</span></div>
+        ${sub<999?`<div style="font-size:.74rem;color:var(--text3);text-align:center;margin-top:6px">Add ₹${(999-sub).toLocaleString('en-IN')} more for free shipping</div>`:''}
+        <button class="go-checkout" onclick="goto('checkout');renderCheckout()">Proceed to Checkout →</button>
+        <button style="width:100%;background:none;border:none;color:var(--text3);margin-top:12px;font-size:.82rem;cursor:pointer" onclick="goto('products');renderProducts()">← Continue Shopping</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ════════════════════════════════════════════
+// CHECKOUT
+// ════════════════════════════════════════════
+function renderCheckout(){
+  if(!cart.length){goto('products');renderProducts();return;}
+  const sub=cartSub(),ship=sub>999?0:99,gst=Math.round(sub*0.18),grand=sub+ship+gst;
+  const sopts=STATES.map(s=>`<option value="${esc(s)}" ${s==='Kerala'?'selected':''}>${esc(s)}</option>`).join('');
+  document.getElementById('page-checkout').innerHTML=`
+  <div style="padding:36px 20px;max-width:1080px;margin:0 auto">
+    <h1 style="font-family:var(--font-h);font-size:1.2rem;font-weight:800;margin-bottom:24px">Checkout</h1>
+    <div class="co-layout">
+      <div class="co-form">
+        <div class="form-sec">
+          <div class="form-sec-title">👤 Customer Details</div>
+          <div class="form-grid">
+            <div class="fg2"><label class="flabel">Full Name *</label><input class="finput" id="co_name" placeholder="Rishad Ali" value="${esc(currentUser?.name||'')}"/></div>
+            <div class="fg2"><label class="flabel">Phone *</label><input class="finput" id="co_phone" placeholder="+91 9876543210"/></div>
+            <div class="fg2 full"><label class="flabel">Email</label><input class="finput" id="co_email" type="email" placeholder="you@email.com" value="${esc(currentUser?.email||'')}"/></div>
+          </div>
+        </div>
+        <div class="form-sec">
+          <div class="form-sec-title">📍 Shipping Address</div>
+          <div class="form-grid">
+            <div class="fg2 full"><label class="flabel">Street Address *</label><input class="finput" id="co_addr" placeholder="House No, Street, Area"/></div>
+            <div class="fg2"><label class="flabel">City *</label><input class="finput" id="co_city" placeholder="Kalpetta"/></div>
+            <div class="fg2"><label class="flabel">State *</label><select class="finput fselect" id="co_state">${sopts}</select></div>
+            <div class="fg2"><label class="flabel">PIN Code *</label><input class="finput" id="co_pin" placeholder="673121" maxlength="6"/></div>
+          </div>
+        </div>
+        <div class="form-sec">
+          <div class="form-sec-title">💳 Payment Method</div>
+          <div class="pay-opts" id="payOpts">
+            ${[['cod','Cash on Delivery','Pay when order arrives','💵'],['upi','UPI Payment','GPay, PhonePe, Paytm, BHIM','📱'],['card','Credit / Debit Card','Visa, Mastercard, RuPay','💳'],['netbanking','Net Banking','All major Indian banks','🏦']].map(([v,n,d,ico])=>`
+            <div class="pay-opt ${v==='cod'?'sel':''}" id="popt_${v}" onclick="selPay('${v}')">
+              <div class="pay-radio"><div class="pay-dot" style="${v==='cod'?'display:block':''}"></div></div>
+              <div style="flex:1"><div class="pay-name">${n}</div><div class="pay-desc">${d}</div></div>
+              <span class="pay-ico">${ico}</span>
+            </div>`).join('')}
+          </div>
+          <div id="upiF" style="display:none;margin-top:14px"><div class="fg2"><label class="flabel">UPI ID</label><input class="finput" id="co_upi" placeholder="yourname@upi"/></div></div>
+          <div id="cardF" style="display:none;margin-top:14px"><div class="form-grid">
+            <div class="fg2 full"><label class="flabel">Card Number</label><input class="finput" id="co_card" placeholder="1234 5678 9012 3456" maxlength="19"/></div>
+            <div class="fg2"><label class="flabel">Expiry (MM/YY)</label><input class="finput" id="co_exp" placeholder="MM/YY" maxlength="5"/></div>
+            <div class="fg2"><label class="flabel">CVV</label><input class="finput" id="co_cvv" type="password" placeholder="···" maxlength="3"/></div>
+          </div></div>
+        </div>
+      </div>
+      <div>
+        <div class="cart-summary" style="position:sticky;top:72px">
+          <div class="cs-title">ORDER SUMMARY</div>
+          ${cart.map(i=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:.83rem"><span style="color:var(--text2)">${esc(i.name)} ×${i.qty}</span><span>₹${(i.price*i.qty).toLocaleString('en-IN')}</span></div>`).join('')}
+          <div class="cs-row"><span style="color:var(--text2)">Subtotal</span><span>₹${sub.toLocaleString('en-IN')}</span></div>
+          <div class="cs-row"><span style="color:var(--text2)">Shipping</span><span style="color:${ship===0?'var(--green)':''}">${ship===0?'FREE':'₹'+ship}</span></div>
+          <div class="cs-row"><span style="color:var(--text2)">GST (18%)</span><span>₹${gst.toLocaleString('en-IN')}</span></div>
+          <div class="cs-row"><span style="font-weight:700">Grand Total</span><span class="cs-total">${grand.toLocaleString('en-IN')}</span></div>
+          <button class="place-btn" id="placeBtn" onclick="placeOrder()">✅ Place Order</button>
+          <div style="font-size:.72rem;color:var(--text3);text-align:center;margin-top:10px">🔒 Secured by 256-bit SSL encryption</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  payMethod='cod';
+}
+function selPay(v){
+  payMethod=v;
+  ['cod','upi','card','netbanking'].forEach(x=>{
+    const el=document.getElementById('popt_'+x);
+    if(!el)return;
+    el.classList.toggle('sel',x===v);
+    el.querySelector('.pay-dot').style.display=x===v?'block':'none';
+  });
+  document.getElementById('upiF').style.display=v==='upi'?'block':'none';
+  document.getElementById('cardF').style.display=v==='card'?'block':'none';
+}
+function placeOrder(){
+  const name=document.getElementById('co_name').value.trim();
+  const phone=document.getElementById('co_phone').value.trim();
+  const email=document.getElementById('co_email').value.trim();
+  const addr=document.getElementById('co_addr').value.trim();
+  const city=document.getElementById('co_city').value.trim();
+  const state=document.getElementById('co_state').value;
+  const pin=document.getElementById('co_pin').value.trim();
+  if(!name||!phone||!addr||!city||!pin){showToast('Please fill all required fields','error');return;}
+  if(payMethod==='upi'&&!document.getElementById('co_upi').value.trim()){showToast('Please enter UPI ID','error');return;}
+  const btn=document.getElementById('placeBtn');btn.disabled=true;btn.textContent='⏳ Processing...';
+  setTimeout(()=>{
+    const sub=cartSub(),ship=sub>999?0:99,gst=Math.round(sub*0.18),grand=sub+ship+gst;
+    const oid='BF'+Date.now().toString().slice(-8);
+    orders.unshift({id:oid,date:new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}),
+      customer:{name,phone,email,addr,city,state,pin,payment:payMethod},
+      items:[...cart],total:sub,grandTotal:grand,status:'Pending',timestamp:Date.now()});
+    cart=[];updateBadge();
+    renderSuccess(oid,email,grand,payMethod,name);
+  },1500);
+}
+function renderSuccess(oid,email,total,pay,name){
+  const pn={cod:'Cash on Delivery',upi:'UPI',card:'Debit/Credit Card',netbanking:'Net Banking'};
+  document.getElementById('page-success').innerHTML=`
+  <div class="success-center"><div class="success-box">
+    <div class="succ-ico">🎉</div>
+    <div class="succ-title">Order Placed!</div>
+    <div class="succ-msg">Thank you <strong>${esc(name)}</strong>! Your order has been placed and is being processed.</div>
+    <div class="order-id-box">Order ID: ${esc(oid)}</div>
+    <div class="succ-detail">
+      <div class="sdr"><span>Amount</span><span style="font-weight:700;font-family:var(--font-h)">₹${total.toLocaleString('en-IN')}</span></div>
+      <div class="sdr"><span>Payment</span><span>${pn[pay]||pay}</span></div>
+      <div class="sdr"><span>Status</span><span style="color:var(--yellow);font-weight:700">⏳ Pending</span></div>
+    </div>
+    ${email?`<div class="email-note">📧 A confirmation email has been sent to <strong>${esc(email)}</strong> with your order details and tracking info.<br><br><span style="font-size:.78rem;opacity:.85">📱 You will receive SMS updates for shipment tracking on your registered number.</span></div>`:''}
+    <div class="succ-btns">
+      <button class="btn-pri" onclick="goto('orders');renderOrders()">📦 Track Order</button>
+      <button class="btn-out" onclick="goHome()">Continue Shopping</button>
+    </div>
+  </div></div>`;
+  goto('success');
+}
+
+// ════════════════════════════════════════════
+// ORDERS
+// ════════════════════════════════════════════
+function renderOrders(){
+  const el=document.getElementById('page-orders');
+  if(!currentUser){el.innerHTML=`<div class="denied"><div class="ico">🔒</div><div style="font-family:var(--font-h)">Login to view orders</div><button class="btn-pri" style="margin-top:14px" onclick="goto('auth')">Login</button></div>`;return;}
+  const sc={Pending:'s-pending',Shipped:'s-shipped',Delivered:'s-delivered',Cancelled:'s-cancelled'};
+  const mine=orders.filter(o=>o.customer?.email===currentUser.email||o.customer?.name===currentUser.name);
+  el.innerHTML=`<div style="padding:36px 20px;max-width:860px;margin:0 auto">
+    <h1 style="font-family:var(--font-h);font-size:1.2rem;font-weight:800;margin-bottom:24px">My Orders</h1>
+    ${!mine.length?`<div style="text-align:center;padding:56px;color:var(--text3)"><div style="font-size:3rem;margin-bottom:14px">📦</div><div style="font-family:var(--font-h);margin-bottom:12px">No orders yet</div><button class="btn-pri" onclick="goto('products');renderProducts()">Shop Now</button></div>`
+    :mine.map(o=>`<div class="order-card">
+      <div class="oc-head"><div><div class="oc-id">${esc(o.id)}</div><div class="oc-date">${o.date}</div></div><span class="sbadge ${sc[o.status]||'s-pending'}">${o.status}</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">${o.items.map(i=>`<div style="display:flex;justify-content:space-between;font-size:.85rem;color:var(--text2)"><span>${i.e} ${esc(i.name)} ×${i.qty}</span><span>₹${(i.price*i.qty).toLocaleString('en-IN')}</span></div>`).join('')}</div>
+      <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+        <span style="font-size:.78rem;color:var(--text3);text-transform:uppercase">Payment: ${esc(o.customer?.payment||'COD')}</span>
+        <span style="font-family:var(--font-h);font-weight:800;color:var(--cyan);font-size:.9rem">₹${o.grandTotal.toLocaleString('en-IN')}</span>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+
+// ════════════════════════════════════════════
+// AUTH
+// ════════════════════════════════════════════
+function renderAuth(){
+  document.getElementById('page-auth').innerHTML=`
+  <div class="auth-center">
+    <div class="auth-box">
+      <div class="auth-logo"><h2>⚡ BYTEFORGE</h2><p id="authSub">Sign in to your account</p></div>
+      <div class="auth-tabs">
+        <button class="atab act" id="tab_login" onclick="switchTab('login')">Login</button>
+        <button class="atab" id="tab_signup" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+      <div class="auth-form">
+        <div class="fg2" id="nameField" style="display:none"><label class="flabel">Full Name</label><input class="finput" id="au_name" placeholder="Your full name"/></div>
+        <div class="fg2"><label class="flabel">Email Address</label><input class="finput" id="au_email" type="email" placeholder="you@email.com" oninput="checkAdmin()"/></div>
+        <div class="fg2"><label class="flabel">Password</label><input class="finput" id="au_pass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doAuth()"/></div>
+        <div class="admin-hint hidden" id="adminHint">🛡️ Admin account — full access granted</div>
+        <button class="auth-submit" onclick="doAuth()" id="authBtn">Sign In →</button>
+        <div class="auth-divider"><span>or</span></div>
+        <button class="guest-btn" onclick="guestLogin()">Continue as Guest</button>
+      </div>
+    </div>
+  </div>`;
+  authMode='login';
+}
+function switchTab(m){
+  authMode=m;
+  document.getElementById('tab_login').classList.toggle('act',m==='login');
+  document.getElementById('tab_signup').classList.toggle('act',m==='signup');
+  document.getElementById('nameField').style.display=m==='signup'?'flex':'none';
+  document.getElementById('authSub').textContent=m==='login'?'Sign in to your account':'Create your account';
+  document.getElementById('authBtn').textContent=m==='login'?'Sign In →':'Create Account →';
+}
+function checkAdmin(){
+  const e=document.getElementById('au_email').value;
+  document.getElementById('adminHint').classList.toggle('hidden',e!==ADMIN_EMAIL);
+}
+function doAuth(){
+  const email=document.getElementById('au_email').value.trim();
+  const pass=document.getElementById('au_pass').value;
+  if(!email||!pass){showToast('Please fill all fields','error');return;}
+  if(authMode==='signup'){const nm=document.getElementById('au_name').value.trim();if(!nm){showToast('Please enter your name','error');return;};currentUser={name:nm,email};}
+  else currentUser={name:email.split('@')[0],email};
+  updateNav();
+  showToast(`Welcome${authMode==='login'?' back':''}, ${currentUser.name}! 👋`);
+  if(email===ADMIN_EMAIL){goto('admin');renderAdmin();}else{goHome();}
+}
+function guestLogin(){currentUser={name:'Guest User',email:'guest@byteforge.in'};updateNav();showToast('Browsing as Guest 👤');goHome();}
+
+// ════════════════════════════════════════════
+// ADMIN
+// ════════════════════════════════════════════
+function renderAdmin(){
+  if(!currentUser||currentUser.email!==ADMIN_EMAIL){
+    document.getElementById('page-admin').innerHTML=`<div class="denied"><div class="ico">🔒</div><div style="font-family:var(--font-h);font-size:1rem">Access Denied</div><div style="color:var(--text3);margin-top:6px;font-size:.85rem">Admin access only for authorized accounts</div><button class="btn-out" style="margin-top:14px" onclick="goHome()">Go Home</button></div>`;
+    return;
+  }
+  const sc={Pending:'s-pending',Shipped:'s-shipped',Delivered:'s-delivered',Cancelled:'s-cancelled'};
+  const rev=orders.reduce((s,o)=>s+(o.grandTotal||0),0);
+  const navItems=[['dashboard','📊','Dashboard'],['orders','📦','Orders'],['products','🛍️','Products'],['addprod','➕','Add Product']];
+  let content='';
+
+  if(adminTab==='dashboard'){
+    content=`<div class="a-hd"><div class="a-title">Dashboard</div><div class="a-sub">Welcome Admin · ${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</div></div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-lbl">Revenue</div><div class="stat-val">₹${rev.toLocaleString('en-IN')}</div><div class="stat-note">Live total</div></div>
+      <div class="stat-card"><div class="stat-lbl">Orders</div><div class="stat-val">${orders.length}</div><div class="stat-note">All orders</div></div>
+      <div class="stat-card"><div class="stat-lbl">Products</div><div class="stat-val">${products.length}</div><div class="stat-note">In catalog</div></div>
+      <div class="stat-card"><div class="stat-lbl">Low Stock</div><div class="stat-val" style="color:var(--red)">${products.filter(p=>p.stock<5).length}</div><div class="stat-note" style="color:var(--red)">Restock needed</div></div>
+    </div>
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:18px">
+      <div style="font-family:var(--font-h);font-size:.85rem;font-weight:800;margin-bottom:14px">Recent Orders</div>
+      ${!orders.length?'<div style="color:var(--text3);font-size:.85rem;text-align:center;padding:20px">No orders yet</div>':`<div style="overflow-x:auto"><table class="a-table"><thead><tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th></tr></thead><tbody>${orders.slice(0,5).map(o=>`<tr><td style="font-family:var(--font-h);font-size:.75rem;color:var(--cyan)">${esc(o.id)}</td><td>${esc(o.customer?.name||'Guest')}</td><td style="font-weight:700">₹${(o.grandTotal||0).toLocaleString('en-IN')}</td><td><span class="sbadge ${sc[o.status]||'s-pending'}">${o.status}</span></td><td style="color:var(--text3);font-size:.78rem">${o.date}</td></tr>`).join('')}</tbody></table></div>`}
+    </div>`;
+  } else if(adminTab==='orders'){
+    content=`<div class="a-hd"><div class="a-title">Order Management</div><div class="a-sub">${orders.length} total orders</div></div>
+    ${!orders.length?'<div style="color:var(--text3);text-align:center;padding:56px">No orders yet</div>':`<div style="overflow-x:auto"><table class="a-table"><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>State</th><th>Status</th><th>Update</th></tr></thead><tbody>${orders.map(o=>`<tr><td style="font-family:var(--font-h);font-size:.72rem;color:var(--cyan)">${esc(o.id)}</td><td><div style="font-weight:600">${esc(o.customer?.name||'')}</div><div style="font-size:.74rem;color:var(--text3)">${esc(o.customer?.phone||'')}</div></td><td style="font-size:.8rem">${o.items?.length||0}</td><td style="font-weight:700">₹${(o.grandTotal||0).toLocaleString('en-IN')}</td><td style="font-size:.75rem;color:var(--text3);text-transform:uppercase">${esc(o.customer?.payment||'COD')}</td><td style="font-size:.8rem">${esc(o.customer?.state||'')}</td><td><span class="sbadge ${sc[o.status]||'s-pending'}">${o.status}</span></td><td><select class="a-status-sel" onchange="updateStatus('${esc(o.id)}',this.value)">${['Pending','Shipped','Delivered','Cancelled'].map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`}`;
+  } else if(adminTab==='products'){
+    content=`<div class="a-hd" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><div><div class="a-title">Products</div><div class="a-sub">${products.length} products</div></div><button class="btn-pri" style="padding:9px 18px;font-size:.82rem" onclick="adminTab='addprod';renderAdmin()">+ Add Product</button></div>
+    <div style="overflow-x:auto"><table class="a-table"><thead><tr><th>Product</th><th>Type</th><th>Cap</th><th>Price</th><th>Stock</th><th>Rating</th><th>Action</th></tr></thead><tbody>${products.map(p=>`<tr><td><div style="display:flex;align-items:center;gap:9px"><span style="font-size:1.3rem">${p.e}</span><div><div style="font-weight:600;font-size:.85rem">${esc(p.name)}</div><div style="font-size:.72rem;color:var(--text3)">${p.cat}</div></div></div></td><td><span style="background:#00d4ff14;color:var(--cyan);padding:2px 8px;border-radius:4px;font-size:.74rem;font-weight:700">${p.type}</span></td><td style="font-size:.85rem">${p.cap}</td><td style="font-family:var(--font-h);font-weight:800;font-size:.85rem">₹${p.price.toLocaleString('en-IN')}</td><td><span style="color:${p.stock>10?'var(--green)':p.stock>0?'var(--yellow)':'var(--red)'};font-weight:700">${p.stock}</span></td><td style="color:var(--yellow)">${p.rating}★</td><td><button class="a-btn del" onclick="delProduct(${p.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`;
+  } else if(adminTab==='addprod'){
+    content=`<div class="a-hd"><div class="a-title">Add New Product</div><div class="a-sub">Add to catalog</div></div>
+    <div class="add-form">
+      <div style="font-family:var(--font-h);font-size:.88rem;font-weight:800;color:var(--cyan);margin-bottom:20px;letter-spacing:1px">📦 PRODUCT DETAILS</div>
+      <div class="form-grid">
+        <div class="fg2 full"><label class="flabel">Product Name *</label><input class="finput" id="np_name" placeholder="e.g. Kingston Fury Beast DDR5"/></div>
+        <div class="fg2"><label class="flabel">Type *</label><select class="finput fselect" id="np_type" onchange="document.getElementById('np_cat').value=['DDR4','DDR5'].includes(this.value)?'RAM':'SSD'">${['DDR4','DDR5','NVMe','SATA'].map(t=>`<option value="${t}">${t}</option>`).join('')}</select></div>
+        <div class="fg2"><label class="flabel">Category</label><select class="finput fselect" id="np_cat"><option value="RAM">RAM</option><option value="SSD">SSD</option></select></div>
+        <div class="fg2"><label class="flabel">Capacity *</label><select class="finput fselect" id="np_cap">${['8GB','16GB','32GB','250GB','500GB','1TB'].map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
+        <div class="fg2"><label class="flabel">Emoji</label><select class="finput fselect" id="np_emoji">${['🔵','🟣','💚','🟡','⚡','🔴','🟠'].map(e=>`<option value="${e}">${e}</option>`).join('')}</select></div>
+        <div class="fg2"><label class="flabel">Price (₹) *</label><input class="finput" id="np_price" type="number" placeholder="e.g. 3499"/></div>
+        <div class="fg2"><label class="flabel">MRP (₹)</label><input class="finput" id="np_old" type="number" placeholder="e.g. 4299"/></div>
+        <div class="fg2"><label class="flabel">Stock *</label><input class="finput" id="np_stock" type="number" placeholder="e.g. 25"/></div>
+        <div class="fg2"><label class="flabel">Speed / Read Speed</label><input class="finput" id="np_speed" placeholder="e.g. 4800MHz or 7000 MB/s"/></div>
+        <div class="fg2 full"><label class="flabel">Description</label><textarea class="finput" id="np_desc" rows="3" placeholder="Short product description..." style="resize:vertical"></textarea></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:6px">
+        <button class="btn-pri" onclick="addProduct()">Add Product</button>
+        <button class="btn-out" onclick="adminTab='products';renderAdmin()">Cancel</button>
+      </div>
+    </div>`;
+  }
+
+  document.getElementById('page-admin').innerHTML=`<div class="admin-wrap">
+    <div class="a-sidebar">
+      <div class="a-logo">⚡ ADMIN</div>
+      ${navItems.map(([id,ico,lbl])=>`<button class="a-nav ${adminTab===id?'act':''}" onclick="adminTab='${id}';renderAdmin()">${ico} ${lbl}</button>`).join('')}
+      <div style="margin-top:auto;padding-top:12px"><button class="a-nav" style="color:var(--red)" onclick="goHome()">🏠 Back to Store</button></div>
+    </div>
+    <div class="a-content">${content}</div>
+  </div>`;
+}
+function updateStatus(id,status){
+  const o=orders.find(x=>x.id===id);if(o){o.status=status;showToast(`Order ${id} → ${status}`);renderAdmin();}
+}
+function delProduct(id){
+  if(!confirm('Delete this product?'))return;
+  products=products.filter(p=>p.id!==id);showToast('Product deleted','error');renderAdmin();
+}
+function addProduct(){
+  const name=document.getElementById('np_name').value.trim();
+  const type=document.getElementById('np_type').value;
+  const cat=document.getElementById('np_cat').value;
+  const cap=document.getElementById('np_cap').value;
+  const emoji=document.getElementById('np_emoji').value;
+  const price=Number(document.getElementById('np_price').value);
+  const old=Number(document.getElementById('np_old').value)||null;
+  const stock=Number(document.getElementById('np_stock').value);
+  const speed=document.getElementById('np_speed').value.trim();
+  const desc=document.getElementById('np_desc').value.trim();
+  if(!name||!price||!stock){showToast('Please fill required fields','error');return;}
+  const isRam=cat==='RAM';
+  const spec=isRam?{Speed:speed||'3200MHz',Voltage:'1.35V',Latency:'CL16',Form:'DIMM'}:{'Read Speed':speed||'550 MB/s','Write Speed':'500 MB/s',Interface:type==='NVMe'?'PCIe 4.0':'SATA III',Form:type==='NVMe'?'M.2 2280':'2.5"'};
+  products.unshift({id:Date.now(),name,type,cat,cap,price,old,spec,e:emoji,badge:'new',stock,rating:4.0,reviews:0,desc:desc||'Quality hardware from ByteForge.'});
+  showToast('Product added! 🎉');adminTab='products';renderAdmin();
+}
+
+// ════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    renderHome();
+    renderAuth();
+    initFilters();
+    renderProducts();
+    updateNav();
+    updateBadge();
+    goto('home');
+  }catch(e){
+    document.body.innerHTML='<div style="color:#fff;background:#08080e;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Arial;flex-direction:column;gap:12px"><div style="font-size:2rem">⚡ ByteForge</div><div style="color:#ef4444">Init error: '+e.message+'</div></div>';
+    console.error(e);
+  }
+});
+</script>
+</body>
+</html>
